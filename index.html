@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EJE · Propuesta para Autopartes del Plata S.A.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1F4E79; --primary-d:#15334F; --accent:#2E75B6;
+  --signal:#FF5A1F; --signal-2:#FF7A45; --signal-soft:#FFF1EB; --signal-ink:#C2410C;
+  --bg:#F4F6F9; --bg-2:#FFFFFF; --bg-3:#EBEFF4; --surface:#FFFFFF;
+  --text:#16202C; --text-2:#5A6675; --text-3:#9AA6B4;
+  --line:#E1E7EE; --line-2:#CDD6E0;
+  --ms:#0F6CBD; --gg:#1E8E3E; --ok:#1E8E3E; --warn:#D98200;
+  --fd:'Sora',sans-serif; --fb:'Outfit',sans-serif; --fm:'IBM Plex Mono',monospace;
+  --r:14px; --r-l:22px; --r-s:9px;
+  --sh:0 4px 18px rgba(20,48,79,.07); --sh-l:0 18px 50px rgba(20,48,79,.13);
+  --maxw:1080px;
+}
+[data-theme="dark"]{
+  --primary:#4F9BDA; --primary-d:#3A82BE; --accent:#6FB0E6;
+  --signal:#FF6A33; --signal-2:#FF8A5B; --signal-soft:#2A1610; --signal-ink:#FF9266;
+  --bg:#0D1117; --bg-2:#151B23; --bg-3:#1B232E; --surface:#151B23;
+  --text:#EAF1F8; --text-2:#9AA8B8; --text-3:#677484;
+  --line:#27313C; --line-2:#36424F;
+  --ms:#4DA3E0; --gg:#5BD07E;
+  --sh:0 4px 18px rgba(0,0,0,.4); --sh-l:0 18px 50px rgba(0,0,0,.55);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--signal);color:#fff}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--fd);line-height:1.15;font-weight:700}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--signal),var(--signal-2));z-index:200}
+nav{position:fixed;top:0;left:0;right:0;z-index:150;background:color-mix(in srgb,var(--bg-2) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 24px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:700;font-size:15px}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800;position:relative;overflow:hidden}
+.brand .mark::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,var(--signal) 60%);opacity:.85}
+.brand small{font-family:var(--fm);font-weight:500;font-size:11px;color:var(--text-3);letter-spacing:.04em}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+.icon-btn:hover{border-color:var(--signal);color:var(--signal-ink)}
+.nav-cta{font-family:var(--fb);font-weight:600;font-size:13px;padding:9px 15px;border-radius:10px;background:var(--primary);color:#fff;border:none;cursor:pointer;transition:.15s;white-space:nowrap}
+.nav-cta:hover{background:var(--primary-d)}
+.nav-ghost{font-weight:600;font-size:13px;padding:9px 13px;border-radius:10px;border:1px solid var(--line);color:var(--text-2);white-space:nowrap;transition:.15s}
+.nav-ghost:hover{border-color:var(--signal);color:var(--signal-ink)}
+@media(max-width:720px){.nav-ghost{display:none}}
+section{padding:64px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--signal-ink);margin-bottom:16px}
+.eyebrow .num{color:var(--text-3)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--signal)}
+.sec-title{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:10px;letter-spacing:-.01em}
+.sec-lead{color:var(--text-2);font-size:1.04rem;max-width:64ch;margin-bottom:34px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+.ruler{height:11px;background-image:repeating-linear-gradient(90deg,var(--line-2) 0,var(--line-2) 1px,transparent 1px,transparent 13px),repeating-linear-gradient(90deg,var(--text-3) 0,var(--text-3) 1px,transparent 1px,transparent 65px);background-size:13px 4px,65px 9px;background-repeat:repeat-x;background-position:bottom;opacity:.5}
+.hero{padding:120px 0 70px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-10%;right:-8%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,var(--signal) 0,transparent 65%);opacity:.10;pointer-events:none}
+.hero-ribbon{display:inline-flex;align-items:center;gap:14px;border:1px solid rgba(255,90,31,.3);border-left:4px solid var(--signal);background:var(--signal-soft);border-radius:11px;padding:9px 16px;margin-bottom:26px}
+.hero-ribbon .tag{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--signal-ink)}
+.hero-ribbon .num{font-family:var(--fm);font-size:12px;color:var(--text-2);border-left:1px solid var(--line-2);padding-left:14px}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1.04;max-width:16ch;margin-bottom:22px}
+.hero h1 .hl{color:var(--signal)}
+.hero-lead{font-size:1.18rem;color:var(--text-2);max-width:56ch;margin-bottom:32px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.btn-lg{font-family:var(--fb);font-weight:600;font-size:15px;padding:14px 24px;border-radius:12px;cursor:pointer;border:none;transition:.18s;display:inline-flex;align-items:center;gap:9px}
+.btn-fill{background:var(--signal);color:#fff;box-shadow:0 6px 18px rgba(255,90,31,.32)}
+.btn-fill:hover{background:var(--signal-2);transform:translateY(-1px)}
+.btn-line{background:var(--bg-2);color:var(--text);border:1px solid var(--line-2)}
+.btn-line:hover{border-color:var(--signal);color:var(--signal-ink)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;font-size:13.5px;color:var(--text-2);font-family:var(--fm)}
+.hero-meta b{color:var(--text);font-weight:600}
+.hero-meta .dot{color:var(--signal)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--primary),transparent)}
+.stat.alert::after{background:linear-gradient(90deg,var(--signal),transparent)}
+.stat .v{font-family:var(--fd);font-weight:800;font-size:2.1rem;letter-spacing:-.02em;line-height:1}
+.stat.alert .v{color:var(--signal-ink)}
+.stat .l{font-size:13px;color:var(--text-2);margin-top:8px;line-height:1.35}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.tl::before{content:"";position:absolute;top:19px;left:8%;right:8%;height:2px;background:var(--line-2)}
+.tl-step{text-align:center;padding:0 12px;position:relative}
+.tl-dot{width:38px;height:38px;border-radius:50%;margin:0 auto 14px;background:var(--bg-2);border:2px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-weight:700;font-size:13px;color:var(--text-2);position:relative;z-index:2;transition:.3s}
+.tl-step.in .tl-dot{border-color:var(--signal);color:var(--signal-ink);box-shadow:0 0 0 5px var(--signal-soft)}
+.tl-date{font-family:var(--fm);font-size:12px;font-weight:700;color:var(--signal-ink);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.tl-txt{font-size:13.5px;color:var(--text-2);line-height:1.45}
+@media(max-width:640px){.tl{grid-template-columns:1fr;gap:18px}.tl::before{display:none}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:30px;box-shadow:var(--sh)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px}
+.card{cursor:pointer;text-align:left;background:var(--bg-2);border:1.5px solid var(--line);border-radius:14px;padding:16px;transition:.18s;font-family:inherit;color:inherit;display:flex;flex-direction:column;gap:9px}
+.card:hover{border-color:var(--signal);transform:translateY(-2px);box-shadow:var(--sh)}
+.card.active{border-color:var(--signal);background:var(--signal-soft)}
+.card-top{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent))}
+.card.active .av{background:linear-gradient(135deg,var(--signal),var(--signal-2))}
+.card-name{font-family:var(--fd);font-weight:600;font-size:14px;line-height:1.15}
+.card-role{font-size:11.5px;color:var(--text-3);line-height:1.3}
+.card-pain{font-size:12.5px;color:var(--text-2);border-top:1px dashed var(--line-2);padding-top:9px}
+.card-pain b{color:var(--signal-ink)}
+.card-dur{font-family:var(--fm);font-size:11px;color:var(--text-3)}
+.player{display:flex;align-items:center;gap:14px;background:var(--bg-3);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.play{width:48px;height:48px;border-radius:50%;border:none;flex:none;cursor:pointer;background:var(--signal);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;transition:.15s;box-shadow:0 4px 12px rgba(255,90,31,.35)}
+.play:hover{background:var(--signal-2)} .play:disabled{background:var(--line-2);box-shadow:none;cursor:default}
+.player-main{flex:1;min-width:0}
+.player-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.player-name{font-family:var(--fd);font-weight:600;font-size:14px}
+.player-role{font-size:12px;color:var(--text-3);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-time{font-family:var(--fm);font-size:12px;color:var(--text-2)}
+.barx{height:6px;background:var(--line);border-radius:99px;overflow:hidden;cursor:pointer}
+.barx-fill{height:100%;width:0;background:linear-gradient(90deg,var(--signal),var(--signal-2));border-radius:99px}
+.transcript{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-height:64px;font-size:1.05rem;line-height:1.85;color:var(--text-2)}
+.transcript .w{transition:color .1s,background .1s;border-radius:3px;padding:0 1px}
+.transcript .w.on{color:var(--text);background:var(--signal-soft);font-weight:600}
+.transcript .w.done{color:var(--text)}
+.tr-byline{display:block;font-family:var(--fm);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal-ink);margin-bottom:8px}
+.tr-empty{color:var(--text-3);font-style:italic}
+.trace{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.trace{grid-template-columns:300px 1fr}}
+.pains{display:flex;flex-direction:column;gap:7px;max-height:380px;overflow:auto;padding-right:4px}
+.pain{cursor:pointer;text-align:left;font-family:inherit;color:var(--text-2);font-size:13.5px;line-height:1.35;background:var(--bg-2);border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;transition:.15s;display:flex;gap:9px;align-items:flex-start}
+.pain:hover{border-color:var(--line-2)} .pain.active{border-color:var(--signal);background:var(--signal-soft);color:var(--text)}
+.pain .tg{font-family:var(--fm);font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:2px 6px;border-radius:5px;background:var(--bg-3);color:var(--text-3);flex:none;margin-top:1px}
+.pain.active .tg{background:var(--signal);color:#fff}
+.sol{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:center;min-height:200px}
+.sol .arrow{font-family:var(--fm);font-size:12px;color:var(--signal-ink);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sol .arrow span{flex:1;height:1px;background:var(--line-2)}
+.sol .p-from{font-size:14px;color:var(--text-3);margin-bottom:8px}
+.sol .s-to{font-family:var(--fd);font-weight:600;font-size:1.3rem;line-height:1.3;color:var(--text)}
+.sol .badge{align-self:flex-start;margin-top:16px;font-family:var(--fm);font-size:11px;font-weight:600;color:var(--ms);border:1px solid var(--line-2);border-radius:99px;padding:5px 12px}
+.risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.risk{perspective:1000px;height:188px}
+.risk-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d;cursor:pointer}
+.risk:hover .risk-in,.risk.flip .risk-in{transform:rotateY(180deg)}
+.risk-f,.risk-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:20px;border:1px solid var(--line);display:flex;flex-direction:column}
+.risk-f{background:var(--surface)}
+.risk-f .rt{font-family:var(--fm);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3)}
+.risk-f .rh{font-family:var(--fd);font-weight:800;font-size:1.7rem;color:var(--signal-ink);margin:10px 0 8px;line-height:1}
+.risk-f .rd{font-size:13px;color:var(--text-2);line-height:1.4}
+.risk-f .flip-hint{margin-top:auto;font-family:var(--fm);font-size:10.5px;color:var(--text-3)}
+.risk-b{background:var(--primary);color:#fff;transform:rotateY(180deg);justify-content:center}
+.risk-b .bl{font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.8;margin-bottom:10px}
+.risk-b .bt{font-family:var(--fd);font-weight:600;font-size:1.05rem;line-height:1.4}
+.matrix{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mrow{display:grid;grid-template-columns:1fr 160px 56px 56px;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line)}
+.mrow.head{background:var(--bg-3);font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-2)}
+.mrow:last-child{border-bottom:none}
+.mc-name{font-size:13.5px;line-height:1.3}
+.mc-w{display:flex;align-items:center;gap:8px}
+.mc-w input{flex:1;accent-color:var(--signal)}
+.mc-w .pct{font-family:var(--fm);font-size:12px;font-weight:600;color:var(--signal-ink);min-width:36px;text-align:right}
+.mc-s{font-family:var(--fm);font-size:14px;font-weight:600;text-align:center}
+.mc-s.ms{color:var(--ms)} .mc-s.gg{color:var(--gg)}
+.mfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:18px}
+.wsum{font-size:13px;color:var(--text-2)} .wsum strong{font-family:var(--fm)} .wsum.bad strong{color:var(--signal)}
+.scores{display:flex;gap:12px}
+.score{display:flex;flex-direction:column;align-items:center;padding:12px 20px;border-radius:13px;border:1.5px solid var(--line);min-width:128px}
+.score span{font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3)}
+.score strong{font-family:var(--fd);font-size:1.8rem}
+.score.win{border-width:2px}
+.score.ms.win{border-color:var(--ms)} .score.ms strong{color:var(--ms)}
+.score.gg.win{border-color:var(--gg)} .score.gg strong{color:var(--gg)}
+.verdict{margin-top:16px;padding:13px 16px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);font-size:13.5px;color:var(--text-2);line-height:1.5}
+.verdict b{color:var(--text)}
+.mini-reset{margin-top:14px;background:transparent;border:1px solid var(--line);color:var(--text-2);border-radius:10px;font-family:var(--fb);font-weight:600;font-size:13px;padding:9px 15px;cursor:pointer;transition:.15s}
+.mini-reset:hover{border-color:var(--signal);color:var(--signal-ink)}
+.ta{width:100%;min-height:130px;resize:vertical;font-family:var(--fb);font-size:14px;line-height:1.55;color:var(--text);background:var(--bg-2);border:1.5px solid var(--line);border-radius:12px;padding:14px}
+.ta:focus{outline:none;border-color:var(--signal)}
+.ph-actions{display:flex;gap:10px;margin-top:12px}
+.b-fill{background:var(--signal);color:#fff;border:none;border-radius:10px;font-family:var(--fb);font-weight:600;font-size:13px;padding:11px 18px;cursor:pointer;transition:.15s}
+.b-fill:hover{background:var(--signal-2)}
+.b-ghost{background:transparent;border:1px solid var(--line);color:var(--text-2);border-radius:10px;font-family:var(--fb);font-weight:600;font-size:13px;padding:11px 16px;cursor:pointer;transition:.15s}
+.b-ghost:hover{border-color:var(--signal);color:var(--signal-ink)}
+.ph-result{margin-top:18px}
+.gauge{display:flex;align-items:center;gap:16px;padding:15px 18px;border-radius:13px;border:1.5px solid;margin-bottom:14px}
+.gauge.low{border-color:var(--gg);background:color-mix(in srgb,var(--gg) 9%,transparent)}
+.gauge.med{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 11%,transparent)}
+.gauge.high{border-color:var(--signal);background:var(--signal-soft)}
+.gauge-score{font-family:var(--fd);font-size:2.1rem;font-weight:800;line-height:1}
+.gauge.low .gauge-score{color:var(--gg)} .gauge.med .gauge-score{color:var(--warn)} .gauge.high .gauge-score{color:var(--signal-ink)}
+.gauge-l b{display:block;font-family:var(--fd);font-size:15px} .gauge-l span{font-size:12.5px;color:var(--text-2)}
+.flags{display:flex;flex-direction:column;gap:8px}
+.flag{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;padding:11px 13px;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;color:var(--text-2)}
+.flag .d{width:8px;height:8px;border-radius:50%;flex:none;margin-top:6px;background:var(--signal)}
+.flag.ok .d{background:var(--gg)}
+.roi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:22px}
+.roi-f label{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);margin-bottom:8px}
+.roi-f label b{font-family:var(--fm);color:var(--signal-ink)}
+.roi-f input[type=range]{width:100%;accent-color:var(--signal)}
+.roi-check{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text-2);grid-column:1/-1}
+.roi-check input{width:17px;height:17px;accent-color:var(--signal)}
+.roi-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.kpi{background:var(--bg-3);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.kpi span{display:block;font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);margin-bottom:7px}
+.kpi strong{font-family:var(--fd);font-size:1.7rem;color:var(--signal-ink);line-height:1}
+.roi-note{margin-top:14px;font-size:12px;color:var(--text-3);line-height:1.5}
+.tco{margin-top:30px}
+.tco-bars{display:flex;align-items:flex-end;gap:24px;height:190px;padding:0 10px;border-bottom:2px solid var(--line-2);margin-bottom:12px}
+.tco-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.tco-bar .col{width:64%;max-width:80px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--accent),var(--primary));position:relative;transition:height 1s cubic-bezier(.2,.8,.2,1);height:0}
+.tco-bar:first-child .col{background:linear-gradient(180deg,var(--signal),var(--signal-2))}
+.tco-bar .col .amt{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:12px;font-weight:600;white-space:nowrap;color:var(--text)}
+.tco-bar .yr{font-family:var(--fm);font-size:12px;color:var(--text-2);margin-top:10px}
+.tco-total{font-size:14px;color:var(--text-2)} .tco-total b{font-family:var(--fd);color:var(--text);font-size:1.05rem}
+.ba{position:relative;border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line);user-select:none;height:320px}
+.ba-side{position:absolute;inset:0;padding:30px 32px;display:flex;flex-direction:column;justify-content:center}
+.ba-after{background:linear-gradient(135deg,color-mix(in srgb,var(--gg) 14%,var(--surface)),var(--surface))}
+.ba-before{background:linear-gradient(135deg,color-mix(in srgb,var(--signal) 16%,var(--surface)),var(--surface));clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.ba-tag{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.ba-before .ba-tag{color:var(--signal-ink)} .ba-after .ba-tag{color:var(--gg)}
+.ba-after{align-items:flex-end;text-align:right}
+.ba-li{font-size:13.5px;color:var(--text-2);line-height:1.7}
+.ba-li b{color:var(--text)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:var(--signal);transform:translateX(-50%);z-index:5;cursor:ew-resize}
+.ba-handle::after{content:"\21D4";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--signal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 4px 12px rgba(255,90,31,.4)}
+@media(max-width:560px){.ba{height:380px}.ba-side{padding:22px}}
+.prof-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.prof-tab{font-family:var(--fb);cursor:pointer;border:1.5px solid var(--line);background:var(--bg-2);color:var(--text-2);border-radius:11px;padding:10px 15px;font-size:13.5px;font-weight:600;transition:.15s;display:flex;align-items:center;gap:8px}
+.prof-tab .lt{font-family:var(--fd);font-weight:800;color:var(--primary)}
+.prof-tab:hover{border-color:var(--line-2)}
+.prof-tab.active{border-color:var(--signal);background:var(--signal-soft);color:var(--text)}
+.prof-tab.active .lt{color:var(--signal)}
+.prof-panel{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px}
+.prof-cell .pl{font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);margin-bottom:6px}
+.prof-cell .pv{font-family:var(--fd);font-weight:600;font-size:1.15rem;line-height:1.25}
+.prof-cell .pv small{font-family:var(--fb);font-weight:400;font-size:13px;color:var(--text-2);display:block;margin-top:4px}
+.lic-total{margin-top:16px;font-size:13.5px;color:var(--text-2)} .lic-total b{font-family:var(--fm);color:var(--text)}
+.road{display:flex;flex-direction:column;gap:10px}
+.phase{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.phase-head{display:flex;align-items:center;gap:16px;padding:16px 20px;cursor:pointer;transition:.15s}
+.phase-head:hover{background:var(--bg-2)}
+.phase-n{width:34px;height:34px;border-radius:9px;flex:none;background:var(--bg-3);color:var(--text-2);font-family:var(--fd);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;transition:.2s}
+.phase.open .phase-n{background:var(--signal);color:#fff}
+.phase-when{font-family:var(--fm);font-size:11.5px;color:var(--signal-ink);text-transform:uppercase;letter-spacing:.05em}
+.phase-t{font-family:var(--fd);font-weight:600;font-size:1rem;margin-top:2px}
+.phase-head .chev{margin-left:auto;color:var(--text-3);transition:.25s;flex:none}
+.phase.open .chev{transform:rotate(90deg)}
+.phase-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.phase-body p{padding:0 20px 18px 70px;font-size:13.5px;color:var(--text-2);line-height:1.55}
+@media(max-width:560px){.phase-body p{padding-left:20px}}
+.close{text-align:center;background:linear-gradient(160deg,var(--primary),var(--primary-d));color:#fff;border-radius:var(--r-l);padding:60px 32px;position:relative;overflow:hidden}
+.close::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,var(--signal) 0,transparent 45%);opacity:.18}
+.close h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:14px;position:relative}
+.close p{color:rgba(255,255,255,.82);max-width:48ch;margin:0 auto 30px;position:relative;font-size:1.05rem}
+.approve{font-family:var(--fb);font-weight:700;font-size:16px;padding:16px 34px;border-radius:14px;border:none;cursor:pointer;background:var(--signal);color:#fff;box-shadow:0 8px 24px rgba(255,90,31,.4);transition:.18s;position:relative}
+.approve:hover{background:var(--signal-2);transform:translateY(-2px)}
+.approve.done{background:#fff;color:var(--primary)}
+.close-links{margin-top:26px;display:flex;flex-wrap:wrap;gap:18px;justify-content:center;position:relative}
+.close-links a{font-size:13.5px;color:rgba(255,255,255,.9);font-family:var(--fm);border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px}
+.close-links a:hover{border-color:var(--signal)}
+.spark{position:absolute;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:10}
+.gloss{border-bottom:1.5px dotted var(--signal);cursor:help;color:inherit}
+#gtip{position:fixed;z-index:300;max-width:260px;background:var(--text);color:var(--bg);font-size:12.5px;line-height:1.45;padding:10px 13px;border-radius:9px;box-shadow:var(--sh-l);opacity:0;transform:translateY(4px);transition:.15s;pointer-events:none;font-family:var(--fb)}
+#gtip.on{opacity:1;transform:none}
+#gtip b{color:var(--signal-2)}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);margin-top:30px;color:var(--text-3);font-size:13px;font-family:var(--fm)}
+footer .fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer a{color:var(--text-2)} footer a:hover{color:var(--signal-ink)}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav>
+  <div class="nav-in">
+    <a href="#top" class="brand"><span class="mark">E</span><span>EJE<br><small>Consultora · APDP-2026-001</small></span></a>
+    <div class="nav-actions">
+      <a href="documento-completo.html" class="nav-ghost" target="_blank">Documento completo</a>
+      <a href="APDP_Iniciativas_IA_INICIO.html" class="nav-ghost" target="_blank">Mocks de IA</a>
+      <button class="icon-btn" id="themeBtn" aria-label="Tema"></button>
+      <button class="nav-cta" onclick="document.getElementById('cliente').scrollIntoView()">Recorrer</button>
+    </div>
+  </div>
+</nav>
+<a id="top"></a>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-ribbon"><span class="tag">Propuesta de consultoría</span><span class="num">N.º APDP-2026-001 · Dirigida a Martín Sotelo</span></div>
+    <h1>Ordenar el <span class="hl">quilombo tecnológico</span> de APDP en 5 meses.</h1>
+    <p class="hero-lead">Una empresa con marca sólida y 35 años de historia, pero con software trucho, un servidor al límite y contraseñas pegadas al monitor. Esta es la hoja de ruta para modernizarla sin frenar la operación.</p>
+    <div class="hero-actions">
+      <button class="btn-lg btn-fill" onclick="document.getElementById('reunion').scrollIntoView()">▶ Escuchar la reunión</button>
+      <a class="btn-lg btn-line" href="documento-completo.html" target="_blank">Ver documento técnico completo</a>
+    </div>
+    <div class="hero-meta"><span><span class="dot">●</span> Materia: <b>Gestión de la Inteligencia Artificial</b></span><span><b>UBA · FCE</b></span><span>Inicio <b>mayo 2026</b></span></div>
+  </div>
+</header>
+<div class="wrap"><div class="ruler"></div></div>
+<section id="cliente">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="num">01</span> El cliente en 30 segundos</div>
+    <h2 class="sec-title">Autopartes del Plata S.A.</h2>
+    <p class="sec-lead">Fabricante de autopartes de suspensión y dirección, tercer jugador del mercado nacional de reposición. Cambió de dueño en febrero de 2026 y arrastra una deuda tecnológica de años.</p>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="v" data-to="200">0</div><div class="l">empleados (181 directos + 19 tercerizados)</div></div>
+      <div class="stat"><div class="v" data-pre="USD " data-to="19.5" data-suf="M">0</div><div class="l">de facturación anual (2025)</div></div>
+      <div class="stat"><div class="v" data-to="1989">0</div><div class="l">año de fundación · 35 años de historia</div></div>
+      <div class="stat alert"><div class="v" data-to="80" data-suf="%">0</div><div class="l">de los equipos con software sin licencia</div></div>
+      <div class="stat alert"><div class="v" data-to="45" data-suf="′">0</div><div class="l">por día perdidos buscando archivos</div></div>
+      <div class="stat alert"><div class="v" data-to="11" data-suf=" años">0</div><div class="l">de antigüedad del servidor, al 87% y al borde de fallar</div></div>
+    </div>
+  </div>
+</section>
+<section id="comollegamos">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="num">02</span> Cómo llegamos al cliente</div>
+    <h2 class="sec-title">De una cena de pádel a la sala de reuniones</h2>
+    <p class="sec-lead">Martín Sotelo no nos buscó en Google. Llegó por la recomendación de un colega al que ordenamos la empresa dos años atrás.</p>
+    <div class="tl" id="tl">
+      <div class="tl-step"><div class="tl-dot">1</div><div class="tl-date">10 abril</div><div class="tl-txt">En la cena post-pádel, <b>Diego Fernández</b> (CFO de DistriCono) nos recomienda sin dudar.</div></div>
+      <div class="tl-step"><div class="tl-dot">2</div><div class="tl-date">15 abril</div><div class="tl-txt">Primer contacto telefónico. Se agenda una visita presencial.</div></div>
+      <div class="tl-step"><div class="tl-dot">3</div><div class="tl-date">22 abril</div><div class="tl-txt">Entrevista de relevamiento en la oficina de CABA · 2 h 30 m.</div></div>
+    </div>
+  </div>
+</section>
+<section id="reunion">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="num">03</span> Módulo interactivo · Transcripción IA</div>
+    <h2 class="sec-title">La reunión, en sus propias voces</h2>
+    <p class="sec-lead">Reproducí cada testimonio del relevamiento y seguí la transcripción automática sincronizada: la misma capacidad de IA que <span class="gloss" data-g="Teams">Teams</span> y Copilot le darían a APDP.</p>
+    <div class="panel">
+      <div class="cards" id="cards">
+        <button class="card" data-sp="diego"><div class="card-top"><div class="av">DF</div><div><div class="card-name">Diego Fernández</div><div class="card-role">CFO, DistriCono S.A.</div></div></div><div class="card-pain"><b>La recomendación</b> · el cliente referido</div><div class="card-dur">▶ 0:11</div></button>
+        <button class="card" data-sp="martin"><div class="card-top"><div class="av">MS</div><div><div class="card-name">Martín Sotelo</div><div class="card-role">Director General, APDP</div></div></div><div class="card-pain"><b>La visión</b> · resultados desde el primer mes</div><div class="card-dur">▶ 0:23</div></button>
+        <button class="card" data-sp="laura"><div class="card-top"><div class="av">LM</div><div><div class="card-name">Laura Méndez</div><div class="card-role">Gte. Adm. y Finanzas · 22 años</div></div></div><div class="card-pain"><b>El dolor operativo</b> · todo a fuerza de Excel</div><div class="card-dur">▶ 0:15</div></button>
+        <button class="card" data-sp="carlos"><div class="card-top"><div class="av">CP</div><div><div class="card-name">Carlos Pereyra</div><div class="card-role">Encargado de Sistemas</div></div></div><div class="card-pain"><b>El límite técnico</b> · "esto me queda grande"</div><div class="card-dur">▶ 0:08</div></button>
+      </div>
+      <div class="player">
+        <button class="play" id="play" disabled>▶</button>
+        <div class="player-main">
+          <div class="player-top"><span class="player-name" id="pName">—</span><span class="player-role" id="pRole">Elegí un participante</span><span class="player-time" id="pTime">0:00</span></div>
+          <div class="barx" id="barx"><div class="barx-fill" id="fill"></div></div>
+        </div>
+      </div>
+      <div class="transcript" id="transcript"><p class="tr-empty">Elegí un participante para escuchar su testimonio y ver la transcripción sincronizada…</p></div>
+      <audio id="audio" preload="none"></audio>
+    </div>
+  </div>
+</section>
+<section id="dolores">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="num">04</span> Trazabilidad dolor → solución</div>
+    <h2 class="sec-title">Cada dolor, conectado con su respuesta</h2>
+    <p class="sec-lead">Tocá un dolor de la entrevista y mirá con qué pieza concreta de la propuesta lo resolvemos. Nada queda suelto.</p>
+    <div class="trace">
+      <div class="pains" id="pains"></div>
+      <div class="sol" id="sol">
+        <div class="arrow">Dolor <span></span> Solución</div>
+        <div class="p-from" id="solFrom">—</div>
+        <div class="s-to" id="solTo">Elegí un dolor de la lista</div>
+        <div class="badge" id="solBadge" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="riesgos">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="num">05</span> Diagnóstico de riesgos</div>
+    <h2 class="sec-title">Lo que está en juego hoy</h2>
+    <p class="sec-lead">Cinco riesgos detectados en el diagnóstico inicial. Pasá el mouse (o tocá) cada tarjeta para ver la mitigación.</p>
+    <div class="risks" id="risks"></div>
+  </div>
+</section>
+<section id="decision">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="num">06</span> Módulo interactivo</div>
+    <h2 class="sec-title">Microsoft 365 vs Google Workspace</h2>
+    <p class="sec-lead">Ajustá el <b>peso</b> de cada criterio según tu prioridad. Los puntajes 1–10 son los del análisis; vos manejás la ponderación y el resultado se recalcula en vivo.</p>
+    <div class="panel">
+      <div class="matrix" id="matrix"><div class="mrow head"><div>Criterio</div><div>Peso</div><div class="mc-s">MS</div><div class="mc-s">GG</div></div></div>
+      <div class="mfoot">
+        <div class="wsum" id="wsumWrap">Suma de pesos: <strong id="wsum">100%</strong></div>
+        <div class="scores">
+          <div class="score ms" id="scoreMs"><span>Microsoft 365</span><strong id="msScore">0.00</strong></div>
+          <div class="score gg" id="scoreGg"><span>Google Workspace</span><strong id="ggScore">0.00</strong></div>
+        </div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+      <button class="mini-reset" id="matrixReset">Restaurar pesos del análisis</button>
+    </div>
+  </div>
+</section>
+<section id="seguridad">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="num">07</span> Módulo interactivo · IA defensiva</div>
+    <h2 class="sec-title">Detector de phishing</h2>
+    <p class="sec-lead">En febrero de 2026 un correo fraudulento casi le cuesta <b>USD 15.000</b> a Tesorería. Pegá un correo sospechoso y el detector marca las señales de riesgo, <span class="gloss" data-g="local">100% en tu navegador</span>.</p>
+    <div class="panel">
+      <textarea id="phInput" class="ta" placeholder="Pegá acá el asunto y el cuerpo del correo…"></textarea>
+      <div class="ph-actions"><button class="b-fill" id="phRun">Analizar</button><button class="b-ghost" id="phSample">Cargar ejemplo real</button></div>
+      <div class="ph-result" id="phResult"></div>
+    </div>
+  </div>
+</section>
+<section id="numeros">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="num">08</span> Módulo interactivo</div>
+    <h2 class="sec-title">Los números cierran</h2>
+    <p class="sec-lead">Estimá el repago a partir de la recuperación de productividad y mirá el costo total a 3 años (<span class="gloss" data-g="TCO">TCO</span>).</p>
+    <div class="panel">
+      <div class="roi-grid">
+        <div class="roi-f"><label>Empleados administrativos <b id="rEmpV">45</b></label><input type="range" id="rEmp" min="10" max="100" value="45"></div>
+        <div class="roi-f"><label>Minutos/día recuperados <b id="rMinV">25</b></label><input type="range" id="rMin" min="5" max="60" value="25"></div>
+        <div class="roi-f"><label>Costo cargado USD/hora <b id="rCostV">45</b></label><input type="range" id="rCost" min="20" max="90" value="45"></div>
+        <div class="roi-f"><label>Inversión año 1 (USD miles) <b id="rInvV">374</b></label><input type="range" id="rInv" min="200" max="500" value="374"></div>
+        <label class="roi-check"><input type="checkbox" id="rExtra"> Sumar beneficios evitados de seguridad + licencias (≈ USD 130.000/año)</label>
+      </div>
+      <div class="roi-out">
+        <div class="kpi"><span>Ahorro anual</span><strong id="rSave">—</strong></div>
+        <div class="kpi"><span>Repago</span><strong id="rPay">—</strong></div>
+        <div class="kpi"><span>ROI a 3 años</span><strong id="rPct">—</strong></div>
+      </div>
+      <p class="roi-note">Cálculo conservador: solo productividad administrativa, 250 días hábiles. El análisis del TP estima repago entre 5 y 8 meses.</p>
+      <div class="tco">
+        <div class="tco-bars" id="tco">
+          <div class="tco-bar"><div class="col" data-h="100"><span class="amt">USD 373.575</span></div><div class="yr">Año 1</div></div>
+          <div class="tco-bar"><div class="col" data-h="21"><span class="amt">USD 79.160</span></div><div class="yr">Año 2</div></div>
+          <div class="tco-bar"><div class="col" data-h="21"><span class="amt">USD 79.160</span></div><div class="yr">Año 3</div></div>
+        </div>
+        <div class="tco-total">Costo total de propiedad a 3 años: <b>USD 531.896</b> · frente a hasta USD 2.260.000 en riesgo si no se hace nada.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="transicion">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="num">09</span> Antes / Después</div>
+    <h2 class="sec-title">Arrastrá para ver el cambio</h2>
+    <p class="sec-lead">El mismo escritorio, dos realidades. Deslizá el control para comparar.</p>
+    <div class="ba" id="ba" style="--pos:50%">
+      <div class="ba-side ba-after">
+        <div class="ba-tag">Después · Microsoft 365</div>
+        <div class="ba-li"><b>Office licenciado</b> en la nube<br><b>SharePoint + OneDrive</b> con búsqueda<br><b><span class="gloss" data-g="Entra ID">Entra ID</span></b> con <span class="gloss" data-g="MFA">MFA</span> obligatorio<br>Backup <b><span class="gloss" data-g="3-2-1-1-0">3-2-1-1-0</span></b> automático<br><b>Teams</b> con video y grabación</div>
+      </div>
+      <div class="ba-side ba-before">
+        <div class="ba-tag">Antes · el caos</div>
+        <div class="ba-li"><b>Office trucho</b> y OpenOffice<br>Archivos en <b>pendrives</b> y discos<br>Contraseñas <b>pegadas al monitor</b><br>Backup a mano <b>los viernes</b><br>Zoom de <b>40 minutos</b></div>
+      </div>
+      <div class="ba-handle" id="baHandle"></div>
+    </div>
+  </div>
+</section>
+<section id="perfiles">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="num">10</span> Módulo interactivo</div>
+    <h2 class="sec-title">Licencias a medida, no a ojo</h2>
+    <p class="sec-lead">No todos necesitan lo mismo. Elegí un perfil y mirá su licencia y equipamiento. La asignación diferenciada baja la factura sin perder funcionalidad.</p>
+    <div class="prof-tabs" id="profTabs"></div>
+    <div class="prof-panel" id="profPanel"></div>
+    <div class="lic-total">Total licencias: <b>USD 29.016/año</b> para 211 cuentas · usar <span class="gloss" data-g="F3">F3</span> en planta ahorra USD 4.416/año.</div>
+  </div>
+</section>
+<section id="hoja">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="num">11</span> Hoja de ruta</div>
+    <h2 class="sec-title">5 meses, 6 fases, cero parate operativo</h2>
+    <p class="sec-lead">Implementación de mayo a septiembre de 2026 más 6 meses de soporte. Tocá cada fase para ver el detalle.</p>
+    <div class="road" id="road"></div>
+  </div>
+</section>
+<section id="cierre">
+  <div class="wrap reveal">
+    <div class="close" id="close">
+      <h2>¿Arrancamos en mayo?</h2>
+      <p>Una marca sólida merece una operación a la altura. Esta propuesta convierte la deuda tecnológica de APDP en una ventaja competitiva en menos de un año.</p>
+      <button class="approve" id="approve">✓ Aprobar propuesta</button>
+      <div class="close-links">
+        <a href="documento-completo.html" target="_blank">Documento técnico completo</a>
+        <a href="APDP_Iniciativas_IA_INICIO.html" target="_blank">Prototipos de iniciativas de IA</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap fr">
+    <span>EJE · Propuesta APDP-2026-001 · Gestión de la Inteligencia Artificial</span>
+    <span>UBA · Facultad de Ciencias Económicas · 2026</span>
+  </div>
+</footer>
+<div id="gtip"></div>
+<script>
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);localStorage.setItem('eje-theme',t);
+  document.getElementById('themeBtn').innerHTML = t==='dark'
+    ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+    : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></svg>';}
+setTheme(localStorage.getItem('eje-theme')||'light');
+document.getElementById('themeBtn').addEventListener('click',function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});
+window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(scrollY/h*100)+'%';});
+var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
+var tlo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.5});
+document.querySelectorAll('.tl-step').forEach(function(el){tlo.observe(el);});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+  var el=e.target,to=parseFloat(el.dataset.to),pre=el.dataset.pre||'',suf=el.dataset.suf||'',dec=(to%1!==0)?1:0,st=performance.now();
+  function tick(now){var p=Math.min(1,(now-st)/1100),v=(1-Math.pow(1-p,3))*to;el.textContent=pre+v.toFixed(dec).replace('.',',')+suf;if(p<1)requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);so.unobserve(el);});},{threshold:.6});
+document.querySelectorAll('#stats .v').forEach(function(el){so.observe(el);});
+(function(){
+  var DATA={
+    diego:{name:"Diego Fernández",role:"CFO, DistriCono S.A. · la recomendación",file:"diego-fernandez.mp3",
+      text:"Hablá con la gente de la consultora. A nosotros nos ordenaron todo el quilombo tecnológico en seis meses y nos cambiaron la vida. Te paso el contacto del comercial que llevó nuestro proyecto."},
+    martin:{name:"Martín Sotelo",role:"Director General, APDP · la visión",file:"martin-sotelo.mp3",
+      text:"Compré esta empresa porque tiene una marca sólida, equipo humano comprometido y mercado garantizado, pero adentro está hecha un desastre tecnológicamente. Quiero que en un año podamos trabajar como una empresa moderna. No quiero un proyecto de cinco años, quiero algo que se note desde el primer mes. Tengo plata para invertir, pero tiene que tener lógica."},
+    laura:{name:"Laura Méndez",role:"Gte. Administración y Finanzas · el dolor operativo",file:"laura-mendez.mp3",
+      text:"Yo hace 22 años hago todo a fuerza de Excel y de memoria. Sé dónde está cada papel, pero si me pasa algo, esta empresa se queda ciega. Y los chicos nuevos que entran ya no quieren trabajar así, se van."},
+    carlos:{name:"Carlos Pereyra",role:"Encargado de Sistemas · el límite técnico",file:"carlos-pereyra.mp3",
+      text:"Yo arreglo lo que puedo con lo que tengo. Pero no soy ingeniero, soy técnico. Esto me queda grande. Necesito que alguien me ordene de verdad."}
+  };
+  var audio=document.getElementById('audio'),play=document.getElementById('play'),pName=document.getElementById('pName'),
+      pRole=document.getElementById('pRole'),pTime=document.getElementById('pTime'),fill=document.getElementById('fill'),
+      barx=document.getElementById('barx'),tr=document.getElementById('transcript');
+  var cur=null,words=[],bounds=[];
+  function fmt(t){t=Math.max(0,t||0);var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
+  function build(text){var raw=text.split(/\s+/);tr.innerHTML='<span class="tr-byline">Transcripción automática</span>';words=[];var wts=[],tot=0;
+    raw.forEach(function(w){var s=document.createElement('span');s.className='w';s.textContent=w+' ';tr.appendChild(s);words.push(s);var wt=w.replace(/[.,;:]/g,'').length+1;wts.push(wt);tot+=wt;});
+    bounds=[];var acc=0;wts.forEach(function(wt){acc+=wt;bounds.push(acc/tot);});}
+  function sel(sp){cur=sp;var d=DATA[sp];document.querySelectorAll('.card').forEach(function(c){c.classList.toggle('active',c.dataset.sp===sp);});
+    pName.textContent=d.name;pRole.textContent=d.role;audio.src=d.file;audio.load();build(d.text);play.disabled=false;pTime.textContent='0:00';fill.style.width='0%';
+    audio.play().catch(function(){});}
+  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('click',function(){sel(c.dataset.sp);});});
+  play.addEventListener('click',function(){if(!cur)return;audio.paused?audio.play():audio.pause();});
+  audio.addEventListener('play',function(){play.textContent='❙❙';});
+  audio.addEventListener('pause',function(){play.textContent='▶';});
+  audio.addEventListener('ended',function(){play.textContent='▶';words.forEach(function(w){w.className='w done';});});
+  audio.addEventListener('timeupdate',function(){var dur=audio.duration||1,f=audio.currentTime/dur;pTime.textContent=fmt(audio.currentTime);fill.style.width=(f*100).toFixed(1)+'%';
+    for(var i=0;i<words.length;i++){var lo=i===0?0:bounds[i-1],hi=bounds[i];words[i].className=f>=hi?'w done':(f>=lo?'w on':'w');}});
+  barx.addEventListener('click',function(e){if(!cur||!audio.duration)return;var r=barx.getBoundingClientRect();audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration;});
+})();
+(function(){
+  var P=[
+    {p:"Se pierden 45 min/día buscando archivos",t:"Operativo",s:"SharePoint + OneDrive con búsqueda integrada y una única estructura de carpetas",b:"SharePoint Online"},
+    {p:"No se puede coeditar un mismo documento",t:"Operativo",s:"Coautoría en tiempo real en Word, Excel y PowerPoint",b:"Microsoft 365 Apps"},
+    {p:"Versiones múltiples del mismo archivo",t:"Operativo",s:"Versionado automático e historial completo en SharePoint",b:"SharePoint Online"},
+    {p:"Archivos pesados que no entran en el mail",t:"Operativo",s:"Enlaces de OneDrive en lugar de adjuntos pesados",b:"OneDrive"},
+    {p:"Reuniones 100% presenciales obligatorias",t:"Operativo",s:"Microsoft Teams: video, grabación y transcripción automática",b:"Microsoft Teams"},
+    {p:"Sin MFA en ninguna plataforma",t:"Seguridad",s:"Microsoft Entra ID con MFA obligatorio para todos",b:"Entra ID"},
+    {p:"Ex empleados conservan accesos por meses",t:"Seguridad",s:"Política formal de altas y bajas centralizada en Entra ID",b:"Entra ID"},
+    {p:"Backup manual no verificado los viernes",t:"Seguridad",s:"Esquema 3-2-1-1-0 + DRP con RPO 4 h y RTO 8 h",b:"Backup + DRP"},
+    {p:"Phishing a Tesorería por USD 15.000",t:"Seguridad",s:"Microsoft Defender for Office 365 + capacitación al personal",b:"Defender"},
+    {p:"80% del software sin licencia",t:"Cumplimiento",s:"Parque 100% licenciado bajo Microsoft 365",b:"Licenciamiento"},
+    {p:"Datos personales sin cumplir Ley 25.326",t:"Cumplimiento",s:"Marco de gobierno de datos + DPA firmado con Microsoft",b:"Gobierno de datos"}
+  ];
+  var list=document.getElementById('pains'),from=document.getElementById('solFrom'),to=document.getElementById('solTo'),badge=document.getElementById('solBadge');
+  P.forEach(function(x){var b=document.createElement('button');b.className='pain';b.innerHTML='<span class="tg">'+x.t+'</span><span>'+x.p+'</span>';
+    b.addEventListener('click',function(){document.querySelectorAll('.pain').forEach(function(e){e.classList.remove('active');});b.classList.add('active');
+      from.textContent='“'+x.p+'”';to.textContent=x.s;badge.style.display='inline-block';badge.textContent=x.b;});list.appendChild(b);});
+})();
+(function(){
+  var R=[
+    {t:"Riesgo legal",h:"USD 80–150K",d:"Software sin licencia en el 80% de los equipos.",m:"Parque 100% licenciado con Microsoft 365 en la primera ola."},
+    {t:"Riesgo operativo",h:"11 años",d:"Servidor de archivos al 87% y al borde de fallar.",m:"Migración a OneDrive/SharePoint con respaldo 3-2-1-1-0."},
+    {t:"Riesgo de seguridad",h:"USD 15.000",d:"Un phishing a Tesorería casi concreta una transferencia falsa.",m:"Defender for Office 365 + MFA + capacitación."},
+    {t:"Fuga de información",h:"120 clientes",d:"Un vendedor renunció y se llevó la base en su Gmail.",m:"Gobierno de datos + bajas inmediatas en Entra ID."},
+    {t:"Riesgo regulatorio",h:"Ley 25.326",d:"Procesa datos personales sin cumplir la normativa.",m:"Marco de gobierno + DPA y políticas de tratamiento."}
+  ];
+  var wrap=document.getElementById('risks');
+  R.forEach(function(x){var c=document.createElement('div');c.className='risk';
+    c.innerHTML='<div class="risk-in"><div class="risk-f"><div class="rt">'+x.t+'</div><div class="rh">'+x.h+'</div><div class="rd">'+x.d+'</div><div class="flip-hint">↻ ver mitigación</div></div><div class="risk-b"><div class="bl">Mitigación</div><div class="bt">'+x.m+'</div></div></div>';
+    c.addEventListener('click',function(){c.classList.toggle('flip');});wrap.appendChild(c);});
+})();
+(function(){
+  var C=[{n:"Familiaridad del personal",w:15,ms:9,gg:5},{n:"Compatibilidad (Tango, AutoCAD)",w:15,ms:9,gg:6},
+    {n:"Robustez de apps de escritorio",w:10,ms:10,gg:5},{n:"Colaboración en tiempo real",w:10,ms:7,gg:9},
+    {n:"Seguridad y anti-phishing",w:12,ms:8,gg:9},{n:"TCO a 3 años",w:10,ms:7,gg:8},
+    {n:"Escalabilidad",w:8,ms:9,gg:8},{n:"Partners locales",w:7,ms:9,gg:7},
+    {n:"Facilidad de administración",w:8,ms:6,gg:8},{n:"Capacidad móvil y remoto",w:5,ms:8,gg:9}];
+  var BASE=C.map(function(c){return c.w;}),wrap=document.getElementById('matrix'),
+    msEl=document.getElementById('msScore'),ggEl=document.getElementById('ggScore'),wsum=document.getElementById('wsum'),
+    wsumWrap=document.getElementById('wsumWrap'),verdict=document.getElementById('verdict'),sMs=document.getElementById('scoreMs'),sGg=document.getElementById('scoreGg');
+  C.forEach(function(c,i){var r=document.createElement('div');r.className='mrow';
+    r.innerHTML='<div class="mc-name">'+c.n+'</div><div class="mc-w"><input type="range" min="0" max="30" value="'+c.w+'" data-i="'+i+'"><span class="pct" id="pct'+i+'">'+c.w+'%</span></div><div class="mc-s ms">'+c.ms+'</div><div class="mc-s gg">'+c.gg+'</div>';wrap.appendChild(r);});
+  function calc(){var tot=C.reduce(function(a,c){return a+c.w;},0)||1,ms=0,gg=0;
+    C.forEach(function(c){ms+=(c.w/tot)*c.ms;gg+=(c.w/tot)*c.gg;});
+    msEl.textContent=ms.toFixed(2);ggEl.textContent=gg.toFixed(2);
+    var sum=C.reduce(function(a,c){return a+c.w;},0);wsum.textContent=sum+'%';wsumWrap.classList.toggle('bad',sum!==100);
+    sMs.classList.toggle('win',ms>=gg);sGg.classList.toggle('win',gg>ms);var diff=Math.abs(ms-gg).toFixed(2);
+    if(ms>gg)verdict.innerHTML='Con esta ponderación gana <b>Microsoft 365</b> por '+diff+' puntos. '+(sum!==100?'<b>Ojo:</b> tus pesos suman '+sum+'%, no 100%.':'Coincide con la recomendación del análisis.');
+    else if(gg>ms)verdict.innerHTML='Con esta ponderación gana <b>Google Workspace</b> por '+diff+' puntos — pasa cuando priorizás colaboración o administración. '+(sum!==100?'<b>Ojo:</b> tus pesos suman '+sum+'%.':'');
+    else verdict.innerHTML='Empate técnico con esta ponderación.';}
+  wrap.addEventListener('input',function(e){var i=e.target.dataset.i;if(i==null)return;i=+i;C[i].w=+e.target.value;document.getElementById('pct'+i).textContent=C[i].w+'%';calc();});
+  document.getElementById('matrixReset').addEventListener('click',function(){C.forEach(function(c,i){c.w=BASE[i];wrap.querySelector('input[data-i="'+i+'"]').value=BASE[i];document.getElementById('pct'+i).textContent=BASE[i]+'%';});calc();});
+  calc();
+})();
+(function(){
+  var input=document.getElementById('phInput'),out=document.getElementById('phResult');
+  var SAMPLE="Asunto: URGENTE - Verificacion de cuenta requerida\n\nEstimado cliente,\n\nDetectamos actividad inusual en su cuenta. Debe confirmar sus datos en las proximas 24 horas o su acceso sera suspendido permanentemente.\n\nHaga clic aqui para verificar: http://autopartesdelplata-seguridad.verif-login.ru/acceso\n\nNecesitamos que confirme urgente la transferencia de USD 15.000 al nuevo proveedor. No comente esto con nadie del equipo.\n\nSaludos,\nDepartamento de Seguridad";
+  var CH=[
+    {re:/\b(urgent|urgente|inmediat|ahora mismo|cuanto antes|24 ?horas|de inmediato)\b/i,m:"Lenguaje de urgencia / presión temporal",w:2},
+    {re:/\b(suspend|bloque|cancelar|cerrar|desactiv|perder|penaliz)\w*/i,m:"Amenaza de consecuencia (bloqueo / suspensión)",w:2},
+    {re:/\b(transferenc|transferir|pago|factura|cbu|cuenta nueva|nuevo proveedor)\b/i,m:"Solicitud de transferencia o cambio de datos de pago",w:3},
+    {re:/(no (le )?(comente|avise|diga)|confidencial|entre nosotros|no comparta)/i,m:"Pedido de secreto / evitar verificación con terceros",w:3},
+    {re:/https?:\/\/[^\s]*(\.ru|\.tk|\.xyz|\.top|verif|login|secure|account|-seguridad)[^\s]*/i,m:"Enlace sospechoso (dominio o ruta engañosa)",w:3},
+    {re:/\b(estimado cliente|estimado usuario|querido usuario|dear customer)\b/i,m:"Saludo genérico, sin tu nombre real",w:1},
+    {re:/\b(clic aqui|click aqui|hac[ée] clic|ingrese aqui|verificar aqui|haga clic)\b/i,m:"Llamado a clic genérico",w:1},
+    {re:/\b(contrase|password|clave|credencial|pin)\b/i,m:"Pide credenciales / contraseña",w:2}
+  ];
+  function run(){var t=input.value.trim();if(!t){out.innerHTML='<div class="flag"><span class="d"></span><div>Pegá un correo y tocá <b>Analizar</b>.</div></div>';return;}
+    var hits=[],sc=0;CH.forEach(function(c){if(c.re.test(t)){hits.push(c.m);sc+=c.w;}});
+    var pct=Math.min(100,Math.round(sc/12*100)),cls=pct>=55?'high':pct>=25?'med':'low',
+      lab=cls==='high'?'Riesgo alto':cls==='med'?'Riesgo medio':'Riesgo bajo',
+      note=cls==='high'?'Múltiples señales de phishing. No hagas clic ni transfieras: reportá a Sistemas.':cls==='med'?'Algunas señales sospechosas. Verificá el remitente por otro canal antes de actuar.':'Pocas señales, pero siempre confirmá remitentes que pidan pagos o datos.';
+    var h='<div class="gauge '+cls+'"><div class="gauge-score">'+pct+'</div><div class="gauge-l"><b>'+lab+'</b><span>'+note+'</span></div></div><div class="flags">';
+    if(hits.length)hits.forEach(function(x){h+='<div class="flag"><span class="d"></span><div>'+x+'</div></div>';});
+    else h+='<div class="flag ok"><span class="d"></span><div>No se detectaron señales conocidas. Igual, guardia alta.</div></div>';
+    out.innerHTML=h+'</div>';}
+  document.getElementById('phRun').addEventListener('click',run);
+  document.getElementById('phSample').addEventListener('click',function(){input.value=SAMPLE;run();});
+})();
+(function(){
+  var emp=document.getElementById('rEmp'),min=document.getElementById('rMin'),cost=document.getElementById('rCost'),inv=document.getElementById('rInv'),extra=document.getElementById('rExtra');
+  var eV=document.getElementById('rEmpV'),mV=document.getElementById('rMinV'),cV=document.getElementById('rCostV'),iV=document.getElementById('rInvV');
+  var save=document.getElementById('rSave'),pay=document.getElementById('rPay'),pct=document.getElementById('rPct');
+  function money(n){return 'USD '+Math.round(n).toLocaleString('es-AR');}
+  function calc(){var e=+emp.value,m=+min.value,c=+cost.value,I=(+inv.value)*1000;eV.textContent=e;mV.textContent=m;cV.textContent=c;iV.textContent=Math.round(I/1000);
+    var prod=e*(m/60)*250*c,total=prod+(extra.checked?130000:0),pb=total>0?I/(total/12):0,run3=79160*2,roi3=((total*3-(I+run3))/(I+run3))*100;
+    save.textContent=money(total);pay.textContent=(pb<1?'<1':pb.toFixed(1))+' meses';pct.textContent=Math.round(roi3)+'%';}
+  [emp,min,cost,inv,extra].forEach(function(el){el.addEventListener('input',calc);});calc();
+  var to=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){document.querySelectorAll('#tco .col').forEach(function(col){col.style.height=col.dataset.h+'%';});to.disconnect();}});},{threshold:.4});
+  to.observe(document.getElementById('tco'));
+})();
+(function(){
+  var ba=document.getElementById('ba'),drag=false;
+  function set(x){var r=ba.getBoundingClientRect(),p=Math.max(4,Math.min(96,(x-r.left)/r.width*100));ba.style.setProperty('--pos',p+'%');}
+  function down(e){drag=true;set((e.touches?e.touches[0]:e).clientX);}
+  function move(e){if(drag)set((e.touches?e.touches[0]:e).clientX);}
+  ba.addEventListener('mousedown',down);ba.addEventListener('touchstart',down,{passive:true});
+  window.addEventListener('mousemove',move);window.addEventListener('touchmove',move,{passive:true});
+  window.addEventListener('mouseup',function(){drag=false;});window.addEventListener('touchend',function(){drag=false;});
+})();
+(function(){
+  var P=[
+    {id:"A",n:"Ejecutivo",q:12,lic:"Business Premium",price:"USD 22/mes",eq:"Notebook premium · docking · 2 monitores · webcam · smartphone corporativo"},
+    {id:"B",n:"Profesional alta",q:30,lic:"Business Standard",price:"USD 14/mes",eq:"PC o notebook · 2 monitores 24″ · auriculares · BYOD"},
+    {id:"C",n:"Profesional media",q:48,lic:"Business Standard",price:"USD 14/mes",eq:"PC de escritorio · 1-2 monitores · auriculares"},
+    {id:"D",n:"Operativo",q:92,lic:"Microsoft 365 F3",price:"USD 10/mes",eq:"PC compartida en kiosco de planta"},
+    {id:"E",n:"Mantenimiento",q:11,lic:"Microsoft 365 F3",price:"USD 10/mes",eq:"Tablet rugged compartida · estación de carga"},
+    {id:"F",n:"Cuentas funcionales",q:18,lic:"Exchange P1 / sin licencia",price:"USD 4/mes",eq:"8 cuentas funcionales + 10 tercerizados"}
+  ];
+  var tabs=document.getElementById('profTabs'),panel=document.getElementById('profPanel');
+  function render(x){panel.innerHTML='<div class="prof-cell"><div class="pl">Perfil</div><div class="pv">'+x.id+' — '+x.n+'</div></div>'+
+    '<div class="prof-cell"><div class="pl">Personas</div><div class="pv">'+x.q+'</div></div>'+
+    '<div class="prof-cell"><div class="pl">Licencia</div><div class="pv">'+x.lic+'<small>'+x.price+'</small></div></div>'+
+    '<div class="prof-cell"><div class="pl">Equipamiento</div><div class="pv" style="font-size:1rem;font-weight:500">'+x.eq+'</div></div>';}
+  P.forEach(function(x,i){var b=document.createElement('button');b.className='prof-tab'+(i===0?' active':'');b.innerHTML='<span class="lt">'+x.id+'</span>'+x.n;
+    b.addEventListener('click',function(){document.querySelectorAll('.prof-tab').forEach(function(e){e.classList.remove('active');});b.classList.add('active');render(x);});tabs.appendChild(b);});
+  render(P[0]);
+})();
+(function(){
+  var F=[
+    {w:"Mes 1",t:"Descubrimiento y diseño",d:"Relevamiento fino, arquitectura de identidad en Entra ID, plan de migración y definición de perfiles."},
+    {w:"Mes 1–2",t:"Ola 1 de hardware + piloto",d:"Equipamiento crítico (dirección, sistemas, ingeniería, comercial ejecutivo) y grupo piloto. Inversión ~USD 85.000."},
+    {w:"Mes 2–3",t:"Migración de correo y archivos",d:"Migración a Exchange Online, OneDrive y SharePoint, con estructura única de carpetas y versionado."},
+    {w:"Mes 3–4",t:"Ola 2 + despliegue general",d:"Equipamiento administrativo y comercial; Teams en toda la empresa para reemplazar reuniones presenciales y Zoom."},
+    {w:"Mes 4–5",t:"Seguridad y gobierno de datos",d:"MFA, Defender for Office 365, backup 3-2-1-1-0, DRP (RPO 4h / RTO 8h) y capacitación al personal."},
+    {w:"Mes 5+",t:"Soporte y evolución",d:"6 meses de soporte post-implementación, piloto de Copilot con 3 ingenieros y Power BI para control de gestión."}
+  ];
+  var road=document.getElementById('road');
+  F.forEach(function(x,i){var p=document.createElement('div');p.className='phase'+(i===0?' open':'');
+    p.innerHTML='<div class="phase-head"><div class="phase-n">'+(i+1)+'</div><div><div class="phase-when">'+x.w+'</div><div class="phase-t">'+x.t+'</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div><div class="phase-body"><p>'+x.d+'</p></div>';
+    var body=p.querySelector('.phase-body');p.querySelector('.phase-head').addEventListener('click',function(){var open=p.classList.toggle('open');body.style.maxHeight=open?body.scrollHeight+'px':'0';});
+    road.appendChild(p);if(i===0)setTimeout(function(){body.style.maxHeight=body.scrollHeight+'px';},50);});
+})();
+(function(){
+  var btn=document.getElementById('approve');
+  btn.addEventListener('click',function(){if(btn.classList.contains('done'))return;btn.classList.add('done');btn.textContent='✓ Propuesta aprobada · inicio mayo 2026';
+    var box=document.getElementById('close'),cols=['#FF5A1F','#FF7A45','#2E75B6','#ffffff','#1E8E3E'];
+    for(var i=0;i<46;i++){(function(){var s=document.createElement('div');s.className='spark';var r=box.getBoundingClientRect();
+      s.style.left=(r.width/2)+'px';s.style.top='120px';s.style.background=cols[i%cols.length];box.appendChild(s);
+      var ang=Math.random()*Math.PI*2,vel=60+Math.random()*150,vx=Math.cos(ang)*vel,vy=Math.sin(ang)*vel-90,st=performance.now();
+      function f(now){var t=(now-st)/1000;var x=vx*t,y=vy*t+260*t*t;s.style.transform='translate('+x+'px,'+y+'px) rotate('+(t*420)+'deg)';s.style.opacity=Math.max(0,1-t/1.4);if(t<1.4)requestAnimationFrame(f);else s.remove();}
+      requestAnimationFrame(f);})();}});
+})();
+(function(){
+  var G={"MFA":"<b>MFA</b> — Autenticación multifactor: pide un segundo factor además de la contraseña.",
+    "Entra ID":"<b>Entra ID</b> — El servicio de identidad de Microsoft (ex Azure AD): gestiona usuarios y accesos.",
+    "TCO":"<b>TCO</b> — Total Cost of Ownership: el costo total a 3 años, no solo la compra inicial.",
+    "F3":"<b>Microsoft 365 F3</b> — Licencia para trabajadores de planta (frontline), más económica.",
+    "3-2-1-1-0":"<b>3-2-1-1-0</b> — Regla de backup: 3 copias, 2 medios, 1 fuera del sitio, 1 offline, 0 errores.",
+    "Teams":"<b>Microsoft Teams</b> — Plataforma de chat, reuniones y archivos con transcripción por IA.",
+    "local":"Todo el análisis ocurre en tu navegador: ningún texto se envía a un servidor."};
+  var tip=document.getElementById('gtip');
+  document.querySelectorAll('.gloss').forEach(function(el){
+    el.addEventListener('mouseenter',function(e){var k=el.dataset.g;if(!G[k])return;tip.innerHTML=G[k];tip.classList.add('on');pos(e);});
+    el.addEventListener('mousemove',pos);
+    el.addEventListener('mouseleave',function(){tip.classList.remove('on');});
+  });
+  function pos(e){var x=e.clientX+14,y=e.clientY+16;if(x>innerWidth-280)x=innerWidth-280;tip.style.left=x+'px';tip.style.top=y+'px';}
+})();
+</script>
+</body>
+</html>
